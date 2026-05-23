@@ -1,3 +1,6 @@
+// Yael rodrigues: 322894999
+// Define syscalls const
+
 // System call numbers
 #define SYS_fork    1
 #define SYS_exit    2
@@ -31,3 +34,4 @@
 #define SYS_getcpu 30
 #define SYS_getmem 31
 #define SYS_kmemtest 32
+#define SYS_cps199 33

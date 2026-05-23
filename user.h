@@ -1,3 +1,6 @@
+// Yael rodrigues: 322894999
+// Define usermode syscall functions 
+
 #ifndef XV6_USER_H
 #define XV6_USER_H
 
@@ -37,6 +40,7 @@ int getppid(void);
 int getcpu(void);
 int getmem(void);
 int kmemtest(void);
+int cps199(void);
 
 int mount(const char*, const char*, const char *);
 int umount(const char*);

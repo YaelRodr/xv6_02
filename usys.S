@@ -1,3 +1,6 @@
+// Yael rodrigues: 322894999
+// Define calling of syscall in assembly
+
 #include "syscall.h"
 #include "traps.h"
 
@@ -40,3 +43,4 @@ SYSCALL(getppid)
 SYSCALL(getcpu)
 SYSCALL(getmem)
 SYSCALL(kmemtest)
+SYSCALL(cps199)

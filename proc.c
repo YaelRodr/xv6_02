@@ -1,3 +1,6 @@
+// Yael rodrigues: 322894999
+// Implementations of syscalls
+
 #include "types.h"
 #include "defs.h"
 #include "param.h"
@@ -838,4 +841,49 @@ struct cgroup *proc_get_cgroup(void)
   if (proc)
      cg = proc->cgroup;
   return cg;
+}
+
+int
+cps199() {
+    struct proc *current;
+    char *state_str;
+  
+    cprintf("name \t pid \t state \t \t extpid \t ppid \t size \t cputime \n");
+
+    sti();
+    acquire(&ptable.lock);
+
+    for(current = ptable.proc; current < &ptable.proc[NPROC]; current++) {
+        if (current->state == UNUSED) {
+            continue;
+        }
+
+        if (current->state == RUNNING) {
+            state_str = "RUNNING "; 
+        } else {
+            state_str = "SLEEPING";
+        }
+
+	    int pid = current->ns_pid;
+	    int ppid = pid == 1 ? 0 : current->parent->ns_pid;
+	 
+        int extpid = current->pids[0].pid;
+        if(current->pids[1].pid != 0) {
+            extpid = current->pids[1].pid;
+            ppid = current->parent->pids[0].pid;
+        }
+
+        cprintf("%s \t %d \t %s \t %d \t \t %d \t %d \t %d \n",
+                current->name,
+                pid,
+                state_str,
+                extpid,
+                ppid,
+                current->sz,
+                current->cpu_time);
+    }
+
+    release(&ptable.lock);
+
+    return 0;
 }

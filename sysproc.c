@@ -1,3 +1,6 @@
+// Yael rodrigues: 322894999
+// Define sys_cps199 to call cps199 syscall
+
 #include "types.h"
 #include "x86.h"
 #include "defs.h"
@@ -252,4 +255,10 @@ sys_getmem(void) {
 int
 sys_kmemtest(void) {
   return kmemtest();
+}
+
+int
+sys_cps199( void )
+{
+  return cps199();
 }
